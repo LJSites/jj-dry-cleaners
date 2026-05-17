@@ -1,0 +1,1322 @@
+<!doctype html>
+<!--
+  J&J DRY CLEANERS — Single-page mockup for a real small business in Covina, CA.
+
+  ARCHETYPE: a. Editorial / magazine
+    Treated as a small-press neighborhood profile of the shop.
+    Newsreader (display serif) + DM Sans (body grotesque) + JetBrains Mono (caps labels).
+    Hairline rules, drop cap, columned text, asymmetric grid, full-bleed lead photo,
+    pull-quotes interleaved between body paragraphs.
+
+  STRUCTURAL DECISIONS:
+    - No nav bar. Section markers (Roman numerals) sit in the left margin instead.
+    - Hero is type-only: kicker + huge serif headline + deck + byline. No centered photo.
+    - Services rendered as a typographic "menu" with leader dots — no card grid, no icons.
+    - Testimonies appear twice: as pull-quotes interleaved with the article body, and a
+      small "In Their Words" grid near the end. Never as star-rated cards.
+    - CTA is inline within the text and repeated as a stamp at the close. No floating buttons.
+
+  ANIMATION: None. Editorial discipline — hover state changes only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>J&amp;J Dry Cleaners · A profile of the shop on Grand Avenue — Covina, CA</title>
+<meta name="description" content="J&J Dry Cleaners — 954 N Grand Ave, Covina. Dry cleaning, alterations, leather &amp; suede, wedding gown preservation, same-day service. Family-owned." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ---------- TOKENS ---------- */
+  :root {
+    --paper:    #f6f1e7;       /* warm newsprint cream */
+    --paper-2:  #ece5d3;       /* slightly darker panel */
+    --ink:      #1b1a17;       /* near black */
+    --ink-2:    #2c2a25;
+    --muted:    #6b665a;       /* hairline gray-brown */
+    --rule:     #c6bca6;       /* hairline rule color */
+    --rule-soft:#dfd5be;
+    --accent:   #7a1d1d;       /* oxblood — a single ink-stamp color */
+    --accent-2: #9a2a25;
+
+    --f-serif:   'Newsreader', 'Times New Roman', Georgia, serif;
+    --f-sans:    'DM Sans', system-ui, sans-serif;
+    --f-mono:    'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+    --container: 1240px;
+    --gutter:    clamp(20px, 4vw, 56px);
+
+    /* margin width for section numerals */
+    --margin:    clamp(0px, 6vw, 84px);
+  }
+
+  /* ---------- BASE ---------- */
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  .wrap {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  /* Section frame with a left margin reserved for the Roman numeral marker. */
+  .frame {
+    position: relative;
+    padding-left: var(--margin);
+  }
+  .frame__num {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--muted);
+    text-transform: uppercase;
+    writing-mode: horizontal-tb;
+  }
+  @media (min-width: 820px) {
+    .frame__num {
+      top: 12px;
+      width: var(--margin);
+      padding-right: 24px;
+      text-align: right;
+    }
+  }
+  @media (max-width: 819px) {
+    .frame { padding-left: 0; }
+    .frame__num {
+      position: static;
+      display: block;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .masthead__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0 12px;
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .masthead__left, .masthead__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .masthead__dot {
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .masthead__brand {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: .01em;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .masthead__cta {
+    text-decoration: none;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .masthead__cta:hover { background: var(--accent); color: var(--paper); }
+  @media (max-width: 640px) {
+    .masthead__inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 0 14px; }
+  }
+
+  /* Thick rule under masthead, in the magazine style */
+  .double-rule {
+    height: 4px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+
+  /* ---------- HEADLINE BLOCK (Hero) ---------- */
+  .head {
+    padding: clamp(48px, 7vw, 96px) 0 clamp(36px, 5vw, 56px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .head__kicker {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .head__kicker::before, .head__kicker::after {
+    content: ''; width: 22px; height: 1px; background: var(--accent);
+  }
+  .head__title {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(46px, 9vw, 132px);
+    line-height: .94;
+    letter-spacing: -.018em;
+    margin: 0 0 24px;
+    max-width: 16ch;
+    color: var(--ink);
+  }
+  .head__title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .head__deck {
+    font-family: var(--f-serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    max-width: 42ch;
+    color: var(--ink-2);
+    margin: 0 0 32px;
+  }
+  .head__byline {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .head__byline b { color: var(--ink); font-weight: 500; }
+  .head__byline a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+
+  /* ---------- LEAD PHOTO ---------- */
+  .lead-photo {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .lead-photo__media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--paper-2);
+    filter: contrast(1.02) saturate(.95);
+  }
+  .lead-photo__media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .lead-photo__cap {
+    padding: 14px 0 22px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .lead-photo__cap b {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead-photo__cap span {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 70ch;
+  }
+
+  /* ---------- ARTICLE (about, with columns + drop cap) ---------- */
+  .article {
+    padding: clamp(48px, 6vw, 80px) 0 clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .article__sectionhead {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 760px) {
+    .article__sectionhead { grid-template-columns: 1fr 1.6fr; align-items: end; gap: 36px; }
+  }
+  .section-eyebrow {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+  .section-title {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.5vw, 56px);
+    line-height: 1;
+    letter-spacing: -.012em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .body-cols {
+    column-count: 1;
+    column-gap: 40px;
+    font-size: 17.5px;
+    line-height: 1.65;
+    font-family: var(--f-serif);
+    font-weight: 400;
+    text-wrap: pretty;
+    hyphens: auto;
+  }
+  @media (min-width: 760px) {
+    .body-cols { column-count: 2; }
+  }
+  @media (min-width: 1100px) {
+    .body-cols { column-count: 3; }
+  }
+  .body-cols p { margin: 0 0 1.15em; }
+  .body-cols p:last-child { margin-bottom: 0; }
+  .body-cols .drop {
+    float: left;
+    font-family: var(--f-serif);
+    font-weight: 500;
+    color: var(--accent);
+    font-size: 4.6em;
+    line-height: .82;
+    padding: 8px 12px 0 0;
+    font-feature-settings: "lnum" 0;
+  }
+  .body-cols a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* Inline pull-quote between sections */
+  .pull {
+    margin: clamp(40px, 6vw, 72px) 0;
+    padding-left: var(--margin);
+    position: relative;
+  }
+  .pull__inner {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 32px 0 28px;
+    max-width: 32ch;
+    position: relative;
+  }
+  @media (min-width: 900px) {
+    .pull { display: grid; grid-template-columns: 1.3fr 2fr; align-items: start; gap: 48px; }
+    .pull__inner { max-width: none; }
+  }
+  .pull__quote {
+    font-family: var(--f-serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -.005em;
+    margin: 0 0 22px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .pull__quote::before {
+    content: '“';
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1em;
+    color: var(--accent);
+    margin-right: 4px;
+  }
+  .pull__attr {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pull__attr b { color: var(--ink); font-weight: 500; }
+  .pull__caption {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 16px 0 0;
+    max-width: 38ch;
+  }
+
+  /* ---------- SERVICES MENU ---------- */
+  .menu {
+    padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 96px);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .menu__head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+  @media (min-width: 760px) {
+    .menu__head { grid-template-columns: 1fr 1.4fr; align-items: end; gap: 36px; }
+  }
+  .menu__lede {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .menu__item {
+    padding: 22px 0 22px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 720px) {
+    .menu__item {
+      grid-template-columns: 1.1fr 1.6fr auto;
+      align-items: baseline;
+      gap: 24px;
+    }
+  }
+  .menu__name {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+  }
+  .menu__name::before {
+    content: attr(data-num);
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--muted);
+    margin-top: .35em;
+    flex-shrink: 0;
+  }
+  .menu__desc {
+    font-family: var(--f-serif);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+    text-wrap: pretty;
+    position: relative;
+  }
+  /* leader-dots between desc and tag in the menu style — only on wide screens */
+  @media (min-width: 720px) {
+    .menu__desc::after {
+      content: '';
+      display: inline-block;
+      width: 100%;
+      vertical-align: middle;
+    }
+  }
+  .menu__tag {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .menu__tag.is-hot { color: var(--accent); font-weight: 500; }
+  .menu__tag.is-hot::before { content: '★ '; }
+
+  .menu__foot {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    margin: 26px 0 0;
+    max-width: 64ch;
+  }
+  .menu__foot a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+  /* ---------- TWO-PHOTO SPREAD ---------- */
+  .spread {
+    padding: clamp(40px, 6vw, 80px) 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .spread__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: end;
+  }
+  @media (min-width: 820px) {
+    .spread__grid { grid-template-columns: 1.1fr .9fr; gap: 36px; }
+  }
+  .spread__media {
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .spread__media img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    filter: contrast(1.02) saturate(.92);
+  }
+  .spread__media--wide img { aspect-ratio: 4/3; }
+  .spread__cap {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .spread__cap b {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .spread__cap span {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---------- VISIT (Hours + Map) ---------- */
+  .visit {
+    padding: clamp(56px, 7vw, 96px) 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .visit__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  @media (min-width: 900px) {
+    .visit__grid { grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+  }
+  .hours-card {
+    border-top: 2px solid var(--ink);
+  }
+  .hours-card__label {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .hours-card__addr {
+    font-family: var(--f-serif);
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .hours-card__addr a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .hours-card__addr a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+  .hours-card__phone {
+    font-family: var(--f-mono);
+    font-size: 15px;
+    letter-spacing: .04em;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    display: inline-block;
+    margin-bottom: 28px;
+  }
+  .hours-card__phone:hover { background: var(--accent); color: var(--paper); }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--rule);
+  }
+  .hours-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: baseline;
+  }
+  .hours-table td:first-child {
+    font-family: var(--f-serif);
+    font-size: 17px;
+    color: var(--ink);
+    width: 45%;
+  }
+  .hours-table td:last-child {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-align: right;
+    color: var(--ink-2);
+  }
+  .hours-table tr.closed td:last-child { color: var(--muted); font-style: italic; font-family: var(--f-serif); letter-spacing: 0; font-size: 16px; }
+  .hours-table tr.is-today td {
+    color: var(--accent);
+  }
+  .hours-table tr.is-today td:first-child::after {
+    content: ' · today';
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-left: 8px;
+  }
+
+  .map {
+    border: 1px solid var(--ink);
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .map iframe {
+    width: 100%;
+    height: 460px;
+    border: 0;
+    display: block;
+    filter: grayscale(.55) contrast(1.05) sepia(.06);
+  }
+  .map__foot {
+    padding: 14px 18px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .map__foot a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .map__foot a:hover { background: var(--accent); color: var(--paper); }
+
+  /* ---------- WORDS / TESTIMONY WALL ---------- */
+  .words {
+    padding: clamp(56px, 7vw, 96px) 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .words__head { margin-bottom: 44px; max-width: 64ch; }
+  .words__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 720px) {
+    .words__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1080px) {
+    .words__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .word {
+    padding: 26px 28px 26px 0;
+    border-bottom: 1px solid var(--rule);
+    border-right: 0;
+  }
+  @media (min-width: 720px) {
+    .word { border-right: 1px solid var(--rule); padding: 28px 28px 28px 28px; }
+    .word:nth-child(2n) { border-right: 0; padding-right: 0; }
+  }
+  @media (min-width: 1080px) {
+    .word { border-right: 1px solid var(--rule); padding: 32px 32px; }
+    .word:nth-child(2n) { border-right: 1px solid var(--rule); padding-right: 32px; }
+    .word:nth-child(3n) { border-right: 0; padding-right: 0; }
+  }
+  .word p {
+    font-family: var(--f-serif);
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .word p::before {
+    content: '“';
+    color: var(--accent);
+    font-weight: 500;
+    margin-right: 2px;
+  }
+  .word cite {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: var(--muted);
+    display: block;
+  }
+  .word cite b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- CLOSE / CTA STAMP ---------- */
+  .close {
+    padding: clamp(72px, 9vw, 130px) 0;
+    text-align: left;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .close__inner { max-width: 760px; padding-left: var(--margin); }
+  .close__mark {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .close__mark::before, .close__mark::after { content: ''; width: 22px; height: 1px; background: var(--accent); }
+  .close__title {
+    font-family: var(--f-serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(40px, 6.5vw, 80px);
+    line-height: 1;
+    margin: 0 0 18px;
+    color: var(--ink);
+    letter-spacing: -.01em;
+  }
+  .close__title b {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .close__body {
+    font-family: var(--f-serif);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0 0 32px;
+    max-width: 56ch;
+  }
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 36px;
+    align-items: center;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ink);
+    padding: 4px 0 6px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .stamp .big {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: .02em;
+    text-transform: none;
+    color: var(--accent);
+  }
+  .stamp:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .stamp:hover .big { color: var(--ink); }
+
+  /* ---------- FOOTER (colophon) ---------- */
+  .colophon {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(48px, 6vw, 80px) 0 28px;
+  }
+  .colophon__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 820px) {
+    .colophon__grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 56px; }
+  }
+  .colophon__brand {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 56px);
+    line-height: 1;
+    margin: 0 0 8px;
+    color: var(--paper);
+    letter-spacing: -.01em;
+  }
+  .colophon__brand em {
+    font-style: italic;
+    color: var(--accent-2);
+  }
+  .colophon__tag {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: rgba(246,241,231,.6);
+    margin: 0 0 24px;
+  }
+  .colophon__body {
+    font-family: var(--f-serif);
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: rgba(246,241,231,.78);
+    max-width: 44ch;
+  }
+  .colophon h4 {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .colophon ul { list-style: none; padding: 0; margin: 0; }
+  .colophon li {
+    font-family: var(--f-serif);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .colophon li a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s ease;
+  }
+  .colophon li a:hover { border-bottom-color: var(--accent-2); color: var(--accent-2); }
+
+  .socials {
+    margin-top: 22px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .socials a {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    border: 1px solid rgba(246,241,231,.4);
+    padding: 7px 12px;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .socials a:hover {
+    background: var(--accent-2);
+    color: var(--paper);
+    border-color: var(--accent-2);
+  }
+
+  .credit {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(246,241,231,.16);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(246,241,231,.6);
+  }
+  .credit a {
+    color: var(--accent-2);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(154,42,37,.5);
+  }
+
+  /* Print-style fine tuning */
+  @media (max-width: 600px) {
+    .head__title { letter-spacing: -.01em; }
+    .pull__quote { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead" aria-label="Masthead">
+  <div class="wrap masthead__inner">
+    <div class="masthead__left">
+      <span>Vol. I · No. 1</span>
+      <span class="masthead__dot" aria-hidden="true"></span>
+      <span>Covina, California</span>
+      <span class="masthead__dot" aria-hidden="true"></span>
+      <span>Pressed daily, except Mondays</span>
+    </div>
+    <div class="masthead__right">
+      <span class="masthead__brand">J&amp;J Dry Cleaners</span>
+      <a class="masthead__cta" href="tel:+16266129882">(626) 612-9882</a>
+    </div>
+  </div>
+</header>
+<div class="double-rule" aria-hidden="true"></div>
+
+<!-- ============ HEADLINE ============ -->
+<section class="head">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">I · A Profile</span>
+      <p class="head__kicker">A neighborhood file</p>
+      <h1 class="head__title">The shop on Grand keeps <em>your good shirts</em> in line.</h1>
+      <p class="head__deck">
+        Behind a bright red CLEANERS sign on the corner of Grand and Cypress, J&amp;J handles the small dignities of getting dressed — pressed collars, taken-in hems, a wedding gown packed away in its keepsake box.
+      </p>
+      <p class="head__byline">
+        <span><b>By the shop</b> · Family-owned since the new owners came in, 2024</span>
+        <span>·</span>
+        <a href="#visit">Hours &amp; address ↓</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD PHOTO ============ -->
+<section class="lead-photo">
+  <div class="wrap">
+    <div class="lead-photo__media">
+      <img src="img/storefront-cleaners.jpg" alt="The red CLEANERS sign and tile-roofed storefront of J&J Dry Cleaners at 954 N Grand Ave, Covina." />
+    </div>
+    <div class="lead-photo__cap">
+      <b>Fig. 1</b>
+      <span>954 N Grand Ave, Covina. The CLEANERS marquee is original to the building; the J&amp;J banner went up the week the new owners took over the lease.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTICLE OPENING ============ -->
+<section class="article" id="about">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">II · The Shop</span>
+
+      <div class="article__sectionhead">
+        <div>
+          <p class="section-eyebrow">The shop</p>
+          <h2 class="section-title">Small place. <em>Real care.</em></h2>
+        </div>
+        <p class="menu__lede">
+          A working dry cleaner and on-site tailor on a quiet block in Covina — the kind of place that still hands you a paper ticket and remembers your last name.
+        </p>
+      </div>
+
+      <div class="body-cols">
+        <p>
+          <span class="drop">J</span>&amp;J Dry Cleaners sits in the little tile-roofed plaza on the corner of Grand and Cypress, with a bright red CLEANERS marquee you can see from a block away. The shop is family-owned — same trade, new owners since 2024 — and is open Tuesday through Saturday for the usual neighborhood routine: drop off Monday, pick up Wednesday, ready for the week.
+        </p>
+        <p>
+          The interior is plain in the way only a working shop can be. A long counter painted Dodger blue. A rolling rack hung with shirts in plastic. A potted dracaena near the door, a hand-lettered welcome sign over the front table. Behind the curtained fitting room, a sewing machine and a pin cushion get steady use.
+        </p>
+        <p>
+          Every garment is checked by hand. Stains are pre-treated before they hit the press. Hems are pinned in person, not guessed at from a phone photo. And if you need a suit ready for Saturday, you'll get a real answer about whether the shop can do it — not a guess that wastes both of your weeks.
+        </p>
+        <p>
+          Same-day service runs Tuesday through Friday: bring a piece in by 9:30 in the morning, pick it up by 5. The shop also handles the work most chains farm out — leather and suede, wedding gowns cleaned and boxed for keepsake — and, in season, a steady stream of <a href="#menu">team jerseys at 15% off</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PULL QUOTE I ============ -->
+<section aria-label="Customer testimony">
+  <div class="wrap">
+    <div class="pull">
+      <div class="pull__inner">
+        <p class="pull__quote">The quality of service, professionalism &amp; customer satisfaction is absolutely remarkable. My clothes were returned freshly cleaned with zero discrepancies.</p>
+        <p class="pull__attr"><b>Tyrone J.</b> — Rancho Cucamonga, after a last-minute press for a business meeting</p>
+      </div>
+      <p class="pull__caption">
+        The shop's stamp card — a holdover from the old owners — earns a free clean after a row of marks. New customers tend to fill the first one fast.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES MENU ============ -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">III · The Menu</span>
+      <div class="menu__head">
+        <div>
+          <p class="section-eyebrow">What the shop does</p>
+          <h2 class="section-title">Services, <em>plainly listed.</em></h2>
+        </div>
+        <p class="menu__lede">
+          Prices vary by garment, fabric, and fuss. Drop in and you'll get a real ticket on the spot — no app, no surcharges for picking up at the counter.
+        </p>
+      </div>
+
+      <ol class="menu__list" aria-label="Services">
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="01">Dry Cleaning</h3>
+          <p class="menu__desc">Dress shirts, blouses, suits, bedding, uniforms — pressed and bagged, ready to hang straight in the closet.</p>
+          <span class="menu__tag">Most ordered</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="02">Alterations &amp; Repairs</h3>
+          <p class="menu__desc">Hems, tapers, button replacements, zipper repair. Pinned in the shop's fitting room while you wait.</p>
+          <span class="menu__tag">On site</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="03">Same-Day Service</h3>
+          <p class="menu__desc">In by 9:30 AM, out by 5:00 PM. Tuesday through Friday. Ask at the counter — most pieces qualify.</p>
+          <span class="menu__tag is-hot">In · Out</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="04">Leather &amp; Suede</h3>
+          <p class="menu__desc">Jackets, vests, skirts, trim. Cleaned and conditioned to keep the hand soft and the color even.</p>
+          <span class="menu__tag">Specialty</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="05">Wedding Gowns</h3>
+          <p class="menu__desc">Cleaned and preserved in a sealed keepsake box. Before the day or long after — handled carefully either way.</p>
+          <span class="menu__tag">Preserved</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="06">Jerseys &amp; Uniforms</h3>
+          <p class="menu__desc">Dodgers, Lakers, Rams, little-league. Numbers, patches, stitching all checked before pressing.</p>
+          <span class="menu__tag is-hot">15% off</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="07">Stain Treatment</h3>
+          <p class="menu__desc">Wine, grease, ink, makeup. Tell us the story — the right spotting agent goes on before anything hits the machine.</p>
+          <span class="menu__tag">Pre-treated</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="08">Ironing &amp; Pressing</h3>
+          <p class="menu__desc">Walk-in pressing for a single shirt or a stack of them. Crisp collars, sharp creases, no scorch.</p>
+          <span class="menu__tag">By the piece</span>
+        </li>
+        <li class="menu__item">
+          <h3 class="menu__name" data-num="09">Bedding &amp; Linens</h3>
+          <p class="menu__desc">Comforters, duvet covers, sheet sets. Bulky pieces go in the larger machines, folded and bagged on return.</p>
+          <span class="menu__tag">Bulky OK</span>
+        </li>
+      </ol>
+
+      <p class="menu__foot">
+        Not sure if the shop handles your piece? <a href="tel:+16266129882">Call (626) 612-9882</a> — or just bring it by; the lady at the counter will tell you straight.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPREAD: interior + welcome ============ -->
+<section class="spread">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">IV · Interiors</span>
+      <div class="spread__grid">
+        <figure class="spread__media spread__media--wide">
+          <img src="img/interior-counter.jpg" alt="The blue counter at J&J Dry Cleaners, with garments hanging in plastic on the rack behind." />
+          <figcaption class="spread__cap">
+            <b>Fig. 2</b>
+            <span>The counter, painted Dodger blue. Rolling racks live behind it; the on-site fitting room is just out of frame.</span>
+          </figcaption>
+        </figure>
+        <figure class="spread__media">
+          <img src="img/welcome-corner.jpg" alt="A welcome sign and a plant in the corner of the shop's front room, near the entry table." />
+          <figcaption class="spread__cap">
+            <b>Fig. 3</b>
+            <span>Front room. The welcome sign and the dracaena are the first two things you see walking in off Grand Avenue.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PULL QUOTE II ============ -->
+<section aria-label="Customer testimony">
+  <div class="wrap">
+    <div class="pull">
+      <div class="pull__inner">
+        <p class="pull__quote">Suit came out like brand new for only $12. I was very happy with my experience here.</p>
+        <p class="pull__attr"><b>Johnny L.</b> — Monterey Park, on a two-piece dropped off Tuesday</p>
+      </div>
+      <p class="pull__caption">
+        Walk-in pressing runs by the piece; for full dry cleaning, a two-day turn is typical, with same-day available Tuesday through Friday.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT (Hours + Map) ============ -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">V · The Particulars</span>
+      <div class="article__sectionhead">
+        <div>
+          <p class="section-eyebrow">Hours &amp; address</p>
+          <h2 class="section-title">When to <em>come by.</em></h2>
+        </div>
+        <p class="menu__lede">
+          Closed Mondays and Sundays. The shop opens at ten the rest of the week and closes early on Saturdays. Walk-ins welcome; phone calls answered.
+        </p>
+      </div>
+
+      <div class="visit__grid">
+        <div class="hours-card">
+          <p class="hours-card__label">954 N Grand Ave</p>
+          <h3 class="hours-card__addr">
+            <a href="https://www.google.com/maps?q=954+N+Grand+Ave+Covina+CA+91724" target="_blank" rel="noopener">Covina, California 91724</a>
+          </h3>
+          <a class="hours-card__phone" href="tel:+16266129882">(626) 612-9882</a>
+
+          <table class="hours-table" aria-label="Business hours">
+            <tbody>
+              <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+              <tr><td>Tuesday</td><td>10:00 — 18:00</td></tr>
+              <tr><td>Wednesday</td><td>10:00 — 18:00</td></tr>
+              <tr><td>Thursday</td><td>10:00 — 18:00</td></tr>
+              <tr><td>Friday</td><td>10:00 — 18:00</td></tr>
+              <tr><td>Saturday</td><td>10:00 — 15:30</td></tr>
+              <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+
+          <p style="font-family: var(--f-serif); font-style: italic; font-size: 14.5px; color: var(--muted); margin: 20px 0 0; line-height: 1.55;">
+            Find the shop also on <a href="https://www.yelp.com/biz/j-and-j-dry-cleaners-covina" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">Yelp</a> and <a href="https://www.mapquest.com/us/california/jj-dry-cleaners-430663545" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">MapQuest</a>.
+          </p>
+        </div>
+
+        <div class="map">
+          <iframe
+            title="Map: J&J Dry Cleaners, 954 N Grand Ave, Covina CA"
+            src="https://maps.google.com/maps?q=954%20N%20Grand%20Ave%20Covina%20CA%2091724&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <div class="map__foot">
+            <span>Plaza · NW corner of Grand &amp; Cypress</span>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=954+N+Grand+Ave+Covina+CA+91724" target="_blank" rel="noopener">Get directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONY WALL ============ -->
+<section class="words" id="words">
+  <div class="wrap">
+    <div class="frame">
+      <span class="frame__num">VI · In Their Words</span>
+      <div class="words__head">
+        <p class="section-eyebrow">In their words</p>
+        <h2 class="section-title">What folks <em>have said.</em></h2>
+        <p class="menu__lede" style="margin-top: 14px;">
+          A handful of notes from people who've left things at the counter. Lightly edited for length, picked by hand from public posts.
+        </p>
+      </div>
+
+      <div class="words__grid">
+        <article class="word">
+          <p>The store owner is incredibly friendly and welcoming, which immediately makes the experience pleasant. Everything came back clean, fresh, and well cared for.</p>
+          <cite><b>Kiki C.</b> · Covina</cite>
+        </article>
+        <article class="word">
+          <p>I love this place. Dry cleaning is great, alterations are great, and the price is reasonable.</p>
+          <cite><b>Margarita R.</b> · San Gabriel</cite>
+        </article>
+        <article class="word">
+          <p>Friendly owner, and they did a great job of cleaning my work clothes. They're affordable — always a plus. Just found my go-to dry cleaner.</p>
+          <cite><b>Justin C.</b> · California</cite>
+        </article>
+        <article class="word">
+          <p>The young, female employee was very friendly, welcoming, and helpful. The shop offers many services that I feel I can use in the future, besides dry cleaning.</p>
+          <cite><b>Ray M.</b> · Covina</cite>
+        </article>
+        <article class="word">
+          <p>Good quality job; valuing the customer was highly appreciated. Surely will come back for my future alteration.</p>
+          <cite><b>Masol J.</b> · Pasadena</cite>
+        </article>
+        <article class="word">
+          <p>Great customer service. The lady there was very nice and courteous.</p>
+          <cite><b>Lupe M.</b> · West Covina</cite>
+        </article>
+        <article class="word">
+          <p>Was looking for a dry cleaner in the area, found J&amp;J and the lady was very friendly. Fast turn-around compared to other places. Earned a customer for life!</p>
+          <cite><b>Jeremiah D.</b> · Huntington Beach</cite>
+        </article>
+        <article class="word">
+          <p>Excellent service, fast turnaround, and very reasonable prices. I've visited a few times already and will definitely be back.</p>
+          <cite><b>Mike M.</b> · Los Angeles</cite>
+        </article>
+        <article class="word">
+          <p>Reasonably priced. They do great alterations and work in a reasonable timeframe.</p>
+          <cite><b>Margarita R.</b> · San Gabriel</cite>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE / CTA ============ -->
+<section class="close">
+  <div class="wrap">
+    <div class="close__inner">
+      <p class="close__mark">In closing</p>
+      <h2 class="close__title">Hand it over. <b>The shop will handle the rest.</b></h2>
+      <p class="close__body">
+        Walk in, or call ahead and a ticket will be waiting at the counter. Same-day service runs Tuesday through Friday — drop off by half past nine and the piece is ready for pickup by five.
+      </p>
+      <div class="close__actions">
+        <a class="stamp" href="tel:+16266129882">
+          <span>Call the shop</span>
+          <span class="big">(626) 612-9882</span>
+        </a>
+        <a class="stamp" href="https://www.google.com/maps/dir/?api=1&destination=954+N+Grand+Ave+Covina+CA+91724" target="_blank" rel="noopener">
+          <span>Drive over</span>
+          <span class="big">954 N Grand Ave</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOPHON (footer) ============ -->
+<footer class="colophon">
+  <div class="wrap colophon__grid">
+    <div>
+      <h4>The masthead</h4>
+      <p class="colophon__brand">J&amp;J <em>Dry Cleaners</em></p>
+      <p class="colophon__tag">Covina · Established under new ownership · 2024</p>
+      <p class="colophon__body">
+        A family-owned dry cleaner and on-site tailor on N Grand Avenue. Same-day service Tuesday through Friday; alterations, leather, and gown preservation handled in-house.
+      </p>
+      <div class="socials">
+        <a href="https://www.yelp.com/biz/j-and-j-dry-cleaners-covina" target="_blank" rel="noopener">Yelp</a>
+        <a href="https://www.mapquest.com/us/california/jj-dry-cleaners-430663545" target="_blank" rel="noopener">MapQuest</a>
+        <a href="https://www.google.com/maps?q=954+N+Grand+Ave+Covina+CA+91724" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>The shop</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps?q=954+N+Grand+Ave+Covina+CA+91724" target="_blank" rel="noopener">954 N Grand Avenue</a></li>
+        <li>Covina, CA 91724</li>
+        <li><a href="tel:+16266129882">(626) 612-9882</a></li>
+        <li>Walk-ins welcome</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Open</h4>
+      <ul>
+        <li>Tue – Fri · 10:00 — 18:00</li>
+        <li>Saturday · 10:00 — 15:30</li>
+        <li>Sunday &amp; Monday · Closed</li>
+        <li>ASL proficient · cash &amp; cards</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="credit">
+      <!--
+        Footer credit — swap YOUR NAME / your.email@example.com for the freelancer's
+        real name and email before publishing.
+      -->
+      <span>Mockup designed by <a href="mailto:your.email@example.com">YOUR NAME</a> — interested in making this yours? <a href="mailto:your.email@example.com">your.email@example.com</a></span>
+      <span>© 2026 · J&amp;J Dry Cleaners</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mark today's row in the hours table. The only script on the page.
+  (function highlightToday() {
+    var dow = new Date().getDay(); // 0=Sun .. 6=Sat
+    // Table rows are: Mon, Tue, Wed, Thu, Fri, Sat, Sun -> indices 0..6
+    var map = [6, 0, 1, 2, 3, 4, 5]; // dow -> row index
+    var rows = document.querySelectorAll('.hours-table tbody tr');
+    var idx = map[dow];
+    if (rows[idx]) rows[idx].classList.add('is-today');
+  })();
+</script>
+</body>
+</html>
